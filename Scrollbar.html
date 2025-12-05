@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Horizontal Scroll Snap Demo</title>
+  <style>
+    /* Page basics */
+    :root{
+      --bg: #0f172a;
+      --card-bg: #0ea5a4;
+      --card-bg-2: #7c3aed;
+      --card-bg-3: #ef4444;
+      --card-radius: 12px;
+      --g: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,#071331 0%, #0b2540 100%);
+      color:#e6eef6;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      gap:24px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:1000px;
+    }
+
+    h1{margin:0 0 12px 0;font-size:20px;font-weight:600}
+    p.lead{margin:0 0 18px 0;opacity:0.9}
+
+    /* Horizontal scroll container */
+    .scroll-container{
+      display:flex;              /* lay items in a row */
+      gap:var(--g);
+      overflow-x:auto;           /* enable horizontal scrolling */
+      padding:20px;              /* breathing room */
+      scroll-snap-type:x mandatory; /* snap behavior */
+      -webkit-overflow-scrolling:touch; /* smooth touch scrolling on iOS */
+      scroll-behavior:smooth;    /* smooth programmatic scrolling */
+      background:rgba(255,255,255,0.03);
+      border-radius:16px;
+      box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    }
+
+    /* Individual cards inside the scroller */
+    .card{
+      flex:0 0 70%;              /* base width: 70% of container (so multiple items visible) */
+      min-width:320px;           /* don't get too small on narrow screens */
+      height:220px;
+      border-radius:var(--card-radius);
+      padding:18px;
+      scroll-snap-align:center;  /* where the item snaps */
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:8px;
+      color:white;
+      box-shadow:0 6px 18px rgba(2,6,23,0.5);
+    }
+
+    /* Decorative variations */
+    .card:nth-child(1){background:linear-gradient(135deg,var(--card-bg),#0891b2)}
+    .card:nth-child(2){background:linear-gradient(135deg,var(--card-bg-2),#5b21b6)}
+    .card:nth-child(3){background:linear-gradient(135deg,var(--card-bg-3),#f97316)}
+    .card:nth-child(4){background:linear-gradient(135deg,#06b6d4,#8b5cf6)}
+    .card:nth-child(5){background:linear-gradient(135deg,#34d399,#10b981)}
+
+    .card h2{margin:0;font-size:18px}
+    .card p{margin:0;opacity:0.95}
+
+    /* Make cards wider on large screens */
+    @media (min-width:900px){
+      .card{flex:0 0 45%;min-width:420px;height:260px}
+    }
+
+    /* Custom scrollbar (webkit browsers) */
+    .scroll-container::-webkit-scrollbar{height:10px}
+    .scroll-container::-webkit-scrollbar-track{background:transparent}
+    .scroll-container::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.12);border-radius:999px}
+
+    /* Accessibility focus outline for keyboard users */
+    .card:focus{outline:3px solid rgba(255,255,255,0.16)}
+
+    /* Small helpers under the scroller */
+    .controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.12);padding:8px 12px;border-radius:999px;color:inherit;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Horizontal Scroll Snap — HTML &amp; CSS</h1>
+    <p class="lead">Scroll horizontally (touch/trackpad/scrollbar). The container uses <code>scroll-snap-type</code> and each item uses <code>scroll-snap-align</code> so the viewport snaps to elements.</p>
+
+    <div class="scroll-container" tabindex="0" aria-label="Gallery of items">
+      <article class="card" tabindex="0">
+        <h2>Card 1 — Introduction</h2>
+        <p>Uses <code>scroll-snap-align: center</code> so this card centers inside the viewport when snapped.</p>
+      </article>
+
+      <article class="card" tabindex="0">
+        <h2>Card 2 — Responsive</h2>
+        <p>Cards are flexible (flex: 0 0 70%) and become wider on large screens with a media query.</p>
+      </article>
+
+      <article class="card" tabindex="0">
+        <h2>Card 3 — Touch-friendly</h2>
+        <p>Works with finger swipes, mouse wheel (shift+wheel or horizontal trackpad), and scrollbar.</p>
+      </article>
+
+      <article class="card" tabindex="0">
+        <h2>Card 4 — Smooth</h2>
+        <p><code>scroll-behavior: smooth</code> makes programmatic scrolls glide between snaps.</p>
+      </article>
+
+      <article class="card" tabindex="0">
+        <h2>Card 5 — Accessible</h2>
+        <p>Each card is keyboard-focusable and the container has an accessible label.</p>
+      </article>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="prev">◀ Prev</button>
+      <button class="btn" id="next">Next ▶</button>
+      <span style="opacity:0.85;font-size:13px">(You can also swipe or drag horizontally)</span>
+    </div>
+  </div>
+
+  <script>
+    // Small JS helpers to move the snap to next/previous item.
+    const sc = document.querySelector('.scroll-container');
+    const items = Array.from(sc.children);
+    const nextBtn = document.getElementById('next');
+    const prevBtn = document.getElementById('prev');
+
+    function scrollToItem(index){
+      if (index < 0 || index >= items.length) return;
+      items[index].scrollIntoView({behavior:'smooth', inline:'center'});
+    }
+
+    nextBtn.addEventListener('click', ()=>{
+      const center = sc.scrollLeft + sc.clientWidth/2;
+      const currentIndex = items.findIndex(i=>{
+        const rect = i.getBoundingClientRect();
+        const parentRect = sc.getBoundingClientRect();
+        const itemCenter = rect.left - parentRect.left + rect.width/2;
+        return Math.abs(itemCenter - sc.clientWidth/2) < rect.width/2;
+      });
+      scrollToItem(Math.min(items.length-1, currentIndex+1));
+    });
+
+    prevBtn.addEventListener('click', ()=>{
+      const center = sc.scrollLeft + sc.clientWidth/2;
+      const currentIndex = items.findIndex(i=>{
+        const rect = i.getBoundingClientRect();
+        const parentRect = sc.getBoundingClientRect();
+        const itemCenter = rect.left - parentRect.left + rect.width/2;
+        return Math.abs(itemCenter - sc.clientWidth/2) < rect.width/2;
+      });
+      scrollToItem(Math.max(0, currentIndex-1));
+    });
+  </script>
+</body>
+</html>
