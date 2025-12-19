@@ -1,0 +1,63 @@
+<!-- Write a JavaScript program to construct the pyramid pattern, using a nested for loop. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pyramid Pattern using JavaScript</title>
+
+  <style>
+    body {
+      font-family: monospace;
+      background: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      text-align: left;
+    }
+
+    pre {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h3>Pyramid Pattern</h3>
+    <pre id="pattern"></pre>
+  </div>
+
+  <script>
+    var rows = 5;
+    var output = "";
+    
+    
+    for (var i = 1; i <= rows; i++) {
+    // print leading spaces
+    for (var space = rows; space > i; space--) {
+    output += " ";
+    }
+    // print numbers
+    for (var j = 1; j <= i; j++) {
+    output += j + " ";
+    }
+    output += "\n";
+    }
+    
+    
+    document.getElementById("pattern").innerText = output;
+    </script>
+
+</body>
+</html>

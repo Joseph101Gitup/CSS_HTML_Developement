@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Audio in Webpage</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #2a5298;
+    }
+    audio {
+      width: 350px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(42,82,152,0.1);
+      border-radius: 8px;
+      background: #fff;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+
+    <h2>Audio Player Example</h2>
+
+  <audio controls>
+    <source src="sample-audio.mp3" type="audio/mpeg">
+    <source src="tcmac.fr - (MV)유아(YooA)_숲의 아이 (Bon voyage) (320 KBps).mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+</body>

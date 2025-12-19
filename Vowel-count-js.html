@@ -1,0 +1,87 @@
+<!-- Write a JavaScript function that accepts a string as a parameter and counts the number of vowels within the string. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Count Vowels in a String</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 320px;
+    }
+
+    input {
+      width: 90%;
+      padding: 8px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      font-size: 15px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h3>Vowel Counter</h3>
+
+    <input type="text" id="text" placeholder="Enter a string">
+    <br>
+    <button onclick="countVowels()">Count Vowels</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function countVowels() {
+      var str = document.getElementById("text").value.toLowerCase();
+      var count = 0;
+      var vowels = "aeiou";
+
+      for (var i = 0; i < str.length; i++) {
+        if (vowels.includes(str[i])) {
+          count++;
+        }
+      }
+
+      document.getElementById("result").innerHTML =
+        "Number of vowels: " + count;
+    }
+  </script>
+
+</body>
+</html>

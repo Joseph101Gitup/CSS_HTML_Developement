@@ -1,0 +1,84 @@
+<!-- Write a JavaScript Program to Convert Decimal to Binary. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decimal to Binary Conversion</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8fafc;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    .box {
+      background: #ffffff;
+      display: inline-block;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    input {
+      padding: 8px;
+      width: 220px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      font-size: 15px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h3>Decimal to Binary</h3>
+
+    <input type="number" id="decimal" placeholder="Enter decimal number">
+    <br>
+    <button onclick="convertToBinary()">Convert</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function convertToBinary() {
+      var decimal = document.getElementById("decimal").value;
+      var result = document.getElementById("result");
+
+      if (decimal === "") {
+        result.style.color = "red";
+        result.innerHTML = "Please enter a number";
+        return;
+      }
+
+      var binary = Number(decimal).toString(2);
+      result.style.color = "green";
+      result.innerHTML = "Binary value: " + binary;
+    }
+  </script>
+
+</body>
+</html>
